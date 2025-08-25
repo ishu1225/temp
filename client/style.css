@@ -1,0 +1,560 @@
+/* --- Basic Setup & Modern Dark Theme --- */
+:root {
+    --primary-bg: #1a1a1d;
+    --secondary-bg: #2b2b2e;
+    --primary-accent: #4e4e50;
+    --secondary-accent: #950740;
+    --text-color: #c5c6c7;
+    --bright-text: #ffffff;
+}
+
+body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    background-color: var(--primary-bg);
+    color: var(--text-color);
+    box-sizing: border-box;
+}
+
+/* ========================================
+    LOGIN PAGE STYLES
+======================================== */
+.login-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.auth-card {
+    display: flex;
+    background-color: var(--secondary-bg);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    width: 960px;
+}
+.video-container {
+    position: relative;
+    flex-basis: 600px;
+}
+video {
+    display: block;
+}
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+#status-text {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%); /* FIX: Corrected the typo here */
+    background-color: rgba(0, 0, 0, 0.6);
+    color: var(--bright-text);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: 500;
+}
+.form-section {
+    flex-grow: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+h2 {
+    color: var(--bright-text);
+    margin-top: 0;
+}
+.form-section p {
+    font-size: 0.9em;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+/* Responsive auth layout */
+@media (max-width: 960px) {
+    .auth-card {
+        width: 100%;
+        max-width: 600px;
+        flex-direction: column;
+        border-radius: 16px;
+    }
+    .video-container { 
+        flex-basis: auto; 
+        width: 100%; 
+    }
+    video { 
+        width: 100%; 
+        height: auto; 
+    }
+}
+.input-field {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 2px solid var(--primary-accent);
+    background-color: var(--primary-bg);
+    border-radius: 8px;
+    color: var(--text-color);
+    font-size: 1em;
+    box-sizing: border-box;
+}
+.btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--secondary-accent);
+    color: var(--bright-text);
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+.btn:hover:not(:disabled) {
+    background-color: #b3084d;
+}
+.btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+.btn:disabled {
+    background-color: var(--primary-accent);
+    cursor: not-allowed;
+}
+.toggle-text {
+    margin-top: 20px;
+    font-size: 0.8em;
+}
+.toggle-text a {
+    color: var(--secondary-accent);
+    font-weight: bold;
+    text-decoration: none;
+}
+.loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 1.5em;
+    z-index: 10;
+}
+.hidden {
+    display: none !important;
+}
+
+/* Accessibility focus styles */
+:focus-visible {
+    outline: 2px solid #ffc371;
+    outline-offset: 2px;
+}
+.btn:focus-visible,
+.view-btn:focus-visible,
+.btn-action:focus-visible,
+.btn-logout:focus-visible,
+.fab:focus-visible {
+    box-shadow: 0 0 0 3px rgba(149, 7, 64, 0.35);
+}
+.input-field:focus {
+    border-color: #b3084d;
+    box-shadow: 0 0 0 3px rgba(179, 8, 77, 0.25) inset;
+}
+
+/* ========================================
+    DARK THEME DASHBOARD STYLES
+======================================== */
+.dashboard-body {
+    display: flex;
+    min-height: 100vh;
+}
+.main-content {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: var(--secondary-bg);
+    border-bottom: 1px solid var(--primary-accent);
+    flex-shrink: 0;
+}
+.header-left, .header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.header-logo {
+    font-size: 1.8em;
+    color: var(--secondary-accent);
+}
+.main-header h1 {
+    margin: 0;
+    font-size: 1.5em;
+    color: var(--bright-text);
+}
+/* view switcher removed */
+.btn-logout {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--secondary-accent);
+    color: var(--bright-text);
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.btn-logout:hover {
+    background-color: #b3084d;
+}
+.content-area {
+    padding: 30px;
+    flex-grow: 1;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 25px;
+    align-content: start;
+}
+
+/* Sidebar styles for admin dashboard */
+.sidebar {
+    width: 240px;
+    background-color: var(--secondary-bg);
+    border-right: 1px solid var(--primary-accent);
+    min-height: 100vh;
+}
+.sidebar-header {
+    padding: 16px 20px;
+    color: var(--bright-text);
+}
+.sidebar-nav ul { list-style: none; padding: 0; margin: 0; }
+.sidebar-nav li { margin: 6px 10px; }
+.sidebar-nav a {
+    display: block;
+    padding: 10px 12px;
+    color: var(--text-color);
+    text-decoration: none;
+    border-radius: 6px;
+}
+.sidebar-nav li.active a, .sidebar-nav a:hover {
+    background-color: var(--primary-accent);
+    color: var(--bright-text);
+}
+
+/* Simple card for admin widgets */
+.widget-card {
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--primary-accent);
+    border-radius: 12px;
+    padding: 20px;
+}
+.file-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    border: 1px solid var(--primary-accent);
+    border-radius: 12px;
+    background-color: var(--secondary-bg);
+    cursor: pointer;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    position: relative;
+}
+/* Hide per-item action buttons in list view; show only in grid view */
+.content-area.list-view .file-item .file-actions { display: none !important; }
+.file-item:hover {
+    border-color: var(--secondary-accent);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+.file-item .icon {
+    font-size: 3em;
+    color: #a0a0a0;
+    margin-bottom: 15px;
+}
+.file-item .filename {
+    font-size: 0.9em;
+    text-align: center;
+    word-break: break-word;
+    color: var(--text-color);
+}
+.file-item .file-actions {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 5px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.file-item:hover .file-actions {
+    opacity: 1;
+}
+.btn-action {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.btn-action:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+.btn-action.btn-delete:hover {
+    background-color: #d93025;
+}
+.content-area.list-view {
+    display: flex;
+    flex-direction: column;
+}
+.content-area.list-view .file-item {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 10px 15px;
+    gap: 15px;
+}
+.content-area.list-view .file-item .icon {
+    font-size: 1.5em;
+    margin: 0;
+}
+.content-area.list-view .file-item .filename {
+    text-align: left;
+    flex-grow: 1;
+}
+.file-details {
+    display: none;
+    font-size: 0.85em;
+    color: #a0a0a0;
+    margin-left: auto;
+    padding: 0 20px;
+    white-space: nowrap;
+}
+.content-area.list-view .file-details {
+    display: block;
+}
+/* Ensure hover reveal only matters in grid view */
+.content-area.list-view .file-item:hover .file-actions { opacity: 0; }
+.context-menu {
+    position: absolute;
+    z-index: 1000;
+    width: 180px;
+    background-color: #3e3e42;
+    border: 1px solid var(--primary-accent);
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    padding: 8px 0;
+}
+.context-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.context-menu li {
+    padding: 10px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 0.9em;
+    color: var(--text-color);
+}
+.context-menu li:hover {
+    background-color: var(--primary-accent);
+}
+.fab-container {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    z-index: 100;
+}
+.fab-options {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-bottom: 15px;
+}
+.fab-option {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    background: none;
+    border: none;
+    color: var(--bright-text);
+    cursor: pointer;
+}
+.fab-option span {
+    background-color: var(--secondary-bg);
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-right: 10px;
+    font-size: 0.9em;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+.fab-option i {
+    font-size: 1.2em;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary-accent);
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+.fab {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--secondary-accent);
+    border: none;
+    color: white;
+    font-size: 1.8em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    float: right;
+}
+.fab:hover {
+    transform: scale(1.05);
+}
+.fab.active {
+    transform: rotate(45deg);
+}
+#users-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+#users-table th, #users-table td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid var(--primary-accent);
+    color: var(--text-color);
+}
+#users-table th {
+    background-color: var(--primary-bg);
+    color: var(--bright-text);
+}
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+}
+.modal-content {
+    background-color: var(--secondary-bg);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid var(--primary-accent);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+}
+.modal-content h3 {
+    margin-top: 0;
+    color: var(--bright-text);
+}
+.modal-content p {
+    color: var(--text-color);
+}
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+.btn-primary, .btn-secondary {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.btn-primary {
+    background-color: var(--secondary-accent);
+    color: var(--bright-text);
+}
+.btn-primary:hover {
+    background-color: #b3084d;
+}
+.btn-secondary {
+    background-color: var(--primary-accent);
+    color: var(--bright-text);
+}
+.btn-secondary:hover {
+    background-color: #6a6a6e;
+}
+.modal-warning {
+    font-size: 0.8em;
+    color: #ffc371; /* A warning color */
+    margin-top: 20px;
+}
+.file-lock-icon {
+    color: #ffc371;
+    font-size: 0.4em;
+    position: absolute;
+    bottom: -15px;
+    right: -15px;
+    text-shadow: 0 0 5px black;
+}
+
+/* Loader spinner */
+.loader::after {
+    content: "";
+    width: 32px;
+    height: 32px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    margin-left: 12px;
+    animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Prevent background scroll when modal is open */
+body.modal-open { 
+    overflow: hidden; 
+}
+
+/* Empty state styling */
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #a0a0a0;
+    padding: 40px 0;
+}
+
+/* Admin table horizontal scroll on small screens */
+.table-wrapper { 
+    overflow-x: auto; 
+}

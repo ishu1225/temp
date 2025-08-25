@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a1a1d">
+    <title>Modern Face Authentication</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- NEW, more reliable Toastify CSS link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastify-js/1.12.0/toastify.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+</head>
+<body class="login-body">
+    <div class="auth-card">
+        <div id="loader" class="loader hidden">
+            <p id="loader-text">Loading Models...</p>
+        </div>
+        
+        <div class="video-container">
+            <video id="video" width="600" height="450" autoplay muted></video>
+            <p id="status-text">Please Blink to Continue...</p>
+        </div>
+
+        <div class="form-section">
+            <div id="login-view">
+                <h2>Welcome Back!</h2>
+                <p>Position your face in the frame and blink to enable login.</p>
+                <button id="login-button" class="btn" disabled>Login with Face</button>
+                <p class="toggle-text">No account? <a href="#" id="show-register-link">Register here</a></p>
+            </div>
+
+            <div id="register-view" class="hidden">
+                <h2>Create Account</h2>
+                <p>Enter a username, then blink to enable registration.</p>
+                <input type="text" id="username" class="input-field" placeholder="Enter your username">
+                <button id="register-button" class="btn" disabled>Register My Face</button>
+                <p class="toggle-text">Already have an account? <a href="#" id="show-login-link">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW, more reliable Toastify JS link -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastify-js/1.12.0/toastify.min.js"></script>
+
+    <script defer src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a1a1d">
+  <title>Secure Files Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastify-js/1.12.0/toastify.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+  <div class="main-content">
+    <header class="main-header">
+      <div class="header-left">
+        <span class="header-logo"><i class="fa-solid fa-shield"></i></span>
+        <h1>My Files</h1>
+      </div>
+      <div class="header-right">
+        <input id="search-bar" class="input-field" type="text" placeholder="Search files..." style="max-width: 280px;">
+        <button id="logout-button" class="btn-logout">Logout</button>
+      </div>
+    </header>
+
+    <main class="content-area" id="file-grid">
+      <!-- File items injected by dashboard.js -->
+    </main>
+  </div>
+
+  <div id="context-menu" class="context-menu hidden">
+    <ul>
+      <li id="context-download"><i class="fa-solid fa-download"></i> Download</li>
+      <li id="context-delete"><i class="fa-solid fa-trash"></i> Delete</li>
+    </ul>
+  </div>
+
+  <div class="fab-container">
+    <div id="fab-options" class="fab-options hidden">
+      <button id="upload-file-btn" class="fab-option">
+        <span>Upload File</span>
+        <i class="fa-solid fa-file-arrow-up"></i>
+      </button>
+    </div>
+    <button id="fab-main-btn" class="fab"><i class="fa-solid fa-plus"></i></button>
+    <input id="file-upload-input" type="file" class="hidden" />
+  </div>
+
+  <div id="key-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <h3 id="modal-title">Enter Key</h3>
+      <p id="modal-filename"></p>
+      <input id="modal-key-input" class="input-field" type="text" placeholder="Enter or generate key" />
+      <div class="modal-actions">
+        <button id="modal-generate-btn" class="btn-secondary">Generate</button>
+        <button id="modal-confirm-btn" class="btn-primary">Confirm</button>
+        <button id="modal-cancel-btn" class="btn-secondary">Cancel</button>
+      </div>
+      <p class="modal-warning">Keep your key safe. Losing it means losing your file.</p>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/toastify-js/1.12.0/toastify.min.js"></script>
+  <script defer src="dashboard.js"></script>
+</body>
+</html>
